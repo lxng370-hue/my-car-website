@@ -1,0 +1,814 @@
+!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-Search Car Auto - เปรียบเทียบรถยนต์ อวดรถยนต์ พร้อม AI</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', 'Sarabun', sans-serif;
+            background-color: #020617; /* bg-slate-950 */
+            background-image: 
+                linear-gradient(rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.95)),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%230f172a' fill-opacity='0.4'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm-9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9z'/%3E%3Cpath d='M6 5V0h1v5h4v1H7v4H6V6H2V5h4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-bg {
+            background-image: linear-gradient(to top, rgba(2, 6, 23, 1) 0%, rgba(2, 6, 23, 0) 50%), url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop');
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        .loader {
+            border: 4px solid #374151; /* gray-700 */
+            border-top: 4px solid #3b82f6; /* Blue */
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .more-text {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .more-text.expanded {
+            max-height: 1000px; /* Adjust as needed */
+        }
+        .comparison-bar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .glassmorphism {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-300">
+
+    <!-- Header / Navigation Bar -->
+    <header class="bg-slate-900/70 backdrop-blur-sm shadow-lg shadow-black/20 sticky top-0 z-50 border-b border-slate-800">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 text-2xl font-bold text-white tracking-wider">
+                <svg class="h-10 w-auto" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M26 51C40.3594 51 52 39.8594 52 25.5C52 11.1406 40.3594 0 26 0C11.6406 0 0 11.1406 0 25.5C0 39.8594 11.6406 51 26 51Z" fill="#0F172A"/>
+                    <path d="M38.0625 24.5H26.5C24.4297 24.5 22.75 26.1797 22.75 28.25V38.625C22.75 40.7 24.4297 42.375 26.5 42.375H30.25" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M26 1C12.1953 1 1 12.1953 1 26C1 39.8047 12.1953 51 26 51C39.8047 51 51 39.8047 51 26C51 12.1953 39.8047 1 26 1Z" fill="url(#paint0_linear_1_2)"/>
+                    <path d="M26 42C34.8359 42 42 34.8359 42 26C42 17.1641 34.8359 10 26 10C17.1641 10 10 17.1641 10 26C10 34.8359 17.1641 42 26 42Z" fill="#0F172A"/>
+                    <path d="M35.5 26C35.5 31.25 31.25 35.5 26 35.5C20.75 35.5 16.5 31.25 16.5 26C16.5 20.75 20.75 16.5 26 16.5C31.25 16.5 35.5 20.75 35.5 26Z" stroke="#F97316" stroke-width="3"/>
+                    <path d="M28.5 26C28.5 27.3828 27.3828 28.5 26 28.5C24.6172 28.5 23.5 27.3828 23.5 26C23.5 24.6172 24.6172 23.5 26 23.5C27.3828 23.5 28.5 24.6172 28.5 26Z" fill="#F97316"/>
+                    <path d="M33.25 18.75L38.5 13.5" stroke="#F97316" stroke-width="3" stroke-linecap="round"/>
+                    <defs>
+                    <linearGradient id="paint0_linear_1_2" x1="26" y1="1" x2="26" y2="51" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#3B82F6"/>
+                    <stop offset="1" stop-color="#0F172A"/>
+                    </linearGradient>
+                    </defs>
+                </svg>
+                <span class="hidden sm:inline">D-Search Car Auto</span>
+            </a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#" class="text-slate-300 hover:text-blue-400 transition-colors duration-300">หน้าหลัก</a>
+                <a href="#ai-checker" class="text-slate-300 hover:text-blue-400 transition-colors duration-300">ตรวจสอบด้วย AI</a>
+                <a href="#car-comparison" class="text-slate-300 hover:text-blue-400 transition-colors duration-300">เปรียบเทียบรถ</a>
+                <a href="#car-gallery" class="text-slate-300 hover:text-blue-400 transition-colors duration-300">แกลเลอรี</a>
+            </div>
+            
+            <button id="add-car-button" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all transform hover:scale-105">
+                <i class="fa-solid fa-plus mr-2"></i>เพิ่มรถของคุณ
+            </button>
+
+            <button id="mobile-menu-button" class="md:hidden text-slate-300 focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2 bg-slate-900/90">
+             <a href="#" class="block text-slate-300 hover:text-blue-400 py-2">หน้าหลัก</a>
+             <a href="#ai-checker" class="block text-slate-300 hover:text-blue-400 py-2">ตรวจสอบด้วย AI</a>
+             <a href="#car-comparison" class="block text-slate-300 hover:text-blue-400 py-2">เปรียบเทียบรถ</a>
+             <a href="#car-gallery" class="block text-slate-300 hover:text-blue-400 py-2">แกลเลอรี</a>
+             <div class="mt-4 border-t border-slate-700 pt-4">
+                <button id="add-car-button-mobile" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700">เพิ่มรถของคุณ</button>
+             </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg h-[80vh] md:h-screen bg-cover bg-center flex items-end pb-20">
+            <div class="container mx-auto px-6 text-center text-white">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.8);">
+                    AI-Powered Car Community
+                </h1>
+                <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-slate-200">
+                    อัปโหลดรูปภาพ แล้วให้ AI ของเราบอกทุกเรื่องราวเกี่ยวกับรถของคุณ เข้าร่วมชุมชนคนอวดรถที่ล้ำที่สุด
+                </p>
+                <a href="#ai-checker" class="mt-8 inline-block bg-blue-600 text-white px-10 py-4 rounded-lg text-lg font-bold uppercase tracking-wider hover:bg-blue-700 transition-all transform hover:scale-105 shadow-lg shadow-blue-500/30">
+                    ลองใช้ AI ตรวจสอบรถ
+                </a>
+            </div>
+        </section>
+
+        <!-- AI Checker Section -->
+        <section id="ai-checker" class="py-20 lg:py-28">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white">เครื่องมือวิเคราะห์รถยนต์ด้วย AI</h2>
+                    <p class="text-slate-400 mt-3 text-lg">สงสัยว่ารถคันนี้คือรุ่นอะไร? มีเรื่องราวอย่างไร? อัปโหลดรูปแล้วให้ AI ของเราช่วยหาคำตอบ</p>
+                </div>
+                <div class="max-w-3xl mx-auto glassmorphism p-8 rounded-2xl">
+                    <div>
+                        <label for="ai-image-upload" class="block text-sm font-medium text-slate-300 mb-2">อัปโหลดรูปภาพที่นี่</label>
+                        <input type="file" id="ai-image-upload" name="ai-image-upload" accept="image/*" required class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-500/20 file:text-blue-300 hover:file:bg-blue-500/30 cursor-pointer">
+                    </div>
+                    <img id="ai-image-preview" class="mt-6 rounded-lg hidden max-h-96 mx-auto" alt="AI Image Preview">
+                    
+                    <div id="ai-main-loader" class="hidden flex flex-col items-center justify-center gap-4 mt-6 text-slate-400 h-40">
+                        <div class="loader"></div>
+                        <span>AI กำลังวิเคราะห์ข้อมูล...</span>
+                    </div>
+
+                    <div id="ai-result-container" class="mt-6 hidden">
+                        <div id="ai-result-box" class="space-y-6">
+                            <!-- AI results will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Car Comparison Section -->
+        <section id="car-comparison" class="py-20 lg:py-28">
+             <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white">เปรียบเทียบรถยนต์</h2>
+                    <p class="text-slate-400 mt-3 text-lg">เลือกรถที่คุณสนใจ (2-4 คัน) เพื่อเปรียบเทียบสมรรถนะ</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="glassmorphism p-4 rounded-xl mb-8 sticky top-24 z-40 grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <input type="text" id="search-input" placeholder="ค้นหาชื่อรถ..." class="bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none">
+                    <select id="brand-filter" class="bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="">ทุกแบรนด์</option>
+                    </select>
+                    <select id="category-filter" class="bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="">ทุกหมวดหมู่</option>
+                    </select>
+                    <select id="year-filter" class="bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="">ทุกปี</option>
+                    </select>
+                </div>
+
+                <!-- Car Selection List -->
+                <div class="glassmorphism rounded-xl overflow-hidden">
+                    <div class="overflow-y-auto max-h-[80vh]">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-800/50 sticky top-0">
+                                <tr>
+                                    <th class="p-4 font-semibold text-white">ชื่อรุ่นรถ</th>
+                                    <th class="p-4 font-semibold text-white hidden md:table-cell">แบรนด์</th>
+                                    <th class="p-4 font-semibold text-white hidden md:table-cell">หมวดหมู่</th>
+                                    <th class="p-4 font-semibold text-white hidden md:table-cell">ปี</th>
+                                    <th class="p-4 font-semibold text-white text-center">เลือก</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparison-list-body">
+                                <!-- Rows will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Submitted Car Gallery Section -->
+        <section id="car-gallery" class="py-20 lg:py-28">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white">แกลเลอรีล่าสุดจากผู้ใช้</h2>
+                    <p class="text-slate-400 mt-3 text-lg">รถสวยๆ จากเพื่อนๆ ในชุมชนของเรา</p>
+                </div>
+
+                <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+                    <p id="loading-message" class="col-span-full text-center text-xl text-slate-400">กำลังโหลดรถยนต์...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <p>&copy; 2024 D-Search Car Auto. All Rights Reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-line"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Comparison Bar -->
+    <div id="comparison-bar" class="comparison-bar fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-sm p-4 shadow-2xl transform translate-y-full z-50 border-t border-slate-700">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <h4 class="font-bold text-white">รถที่เลือกสำหรับเปรียบเทียบ</h4>
+                <div id="selected-cars-list" class="flex items-center gap-2 mt-1"></div>
+            </div>
+            <button id="compare-button" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:bg-slate-500 disabled:cursor-not-allowed transition-colors">
+                เปรียบเทียบ (<span id="selected-count">0</span>)
+            </button>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="comparison-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 modal-backdrop opacity-0 pointer-events-none">
+        <div class="glassmorphism rounded-xl shadow-2xl w-full max-w-6xl m-4 modal-content transform scale-95 opacity-0 overflow-hidden">
+            <div class="p-6 border-b border-slate-700 flex justify-between items-center">
+                <h3 class="text-2xl font-bold text-white">ตารางเปรียบเทียบสมรรถนะ</h3>
+                <button id="close-comparison-modal-button" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div id="comparison-table-container" class="p-6 overflow-x-auto">
+                <!-- Comparison table will be generated here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Car Modal -->
+    <div id="add-car-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 modal-backdrop opacity-0 pointer-events-none">
+        <div class="glassmorphism rounded-xl shadow-2xl w-full max-w-lg m-4 p-8 modal-content transform scale-95 opacity-0">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">เพิ่มรถของคุณเข้าแกลเลอรี</h3>
+                <button id="close-add-car-modal-button" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <form id="add-car-form" class="space-y-4">
+                <div>
+                    <label for="car-name" class="block text-sm font-medium text-slate-300 mb-1">ชื่อรุ่นรถ</label>
+                    <input type="text" id="car-name" name="car-name" required class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-3 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="เช่น Porsche 911 Carrera S">
+                </div>
+                <div>
+                    <label for="car-year" class="block text-sm font-medium text-slate-300 mb-1">ปี</label>
+                    <input type="number" id="car-year" name="car-year" required class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-3 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="เช่น 2023">
+                </div>
+                 <div>
+                    <label for="car-owner-name" class="block text-sm font-medium text-slate-300 mb-1">ชื่อเจ้าของ (ไม่บังคับ)</label>
+                    <input type="text" id="car-owner-name" name="car-owner-name" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-3 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="ชื่อของคุณ">
+                </div>
+                <div>
+                    <label for="car-image-url" class="block text-sm font-medium text-slate-300 mb-1">URL รูปภาพ</label>
+                    <input type="url" id="car-image-url" name="car-image-url" required class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-3 py-2 text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="https://...">
+                    <p class="text-xs text-slate-500 mt-1">*กรุณาใช้ลิงก์รูปภาพจากเว็บฝากรูป เช่น Imgur</p>
+                </div>
+                <div class="pt-4">
+                    <button type="submit" id="submit-car-button" class="w-full bg-blue-600 text-white px-5 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        เพิ่มรถยนต์
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Firebase Configuration ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        let db, auth;
+        let currentUser = null;
+        let carsUnsubscribe = null;
+
+        // --- UI Element Selectors ---
+        const galleryGrid = document.getElementById('gallery-grid');
+        const loadingMessage = document.getElementById('loading-message');
+        
+        // Add Car Modal
+        const addCarModal = document.getElementById('add-car-modal');
+        const openAddCarModalButton = document.getElementById('add-car-button');
+        const openAddCarModalButtonMobile = document.getElementById('add-car-button-mobile');
+        const closeAddCarModalButton = document.getElementById('close-add-car-modal-button');
+        const addCarForm = document.getElementById('add-car-form');
+        const submitCarButton = document.getElementById('submit-car-button');
+
+        // AI Checker Elements
+        const aiImageUpload = document.getElementById('ai-image-upload');
+        const aiImagePreview = document.getElementById('ai-image-preview');
+        const aiMainLoader = document.getElementById('ai-main-loader');
+        const aiResultContainer = document.getElementById('ai-result-container');
+        const aiResultBox = document.getElementById('ai-result-box');
+        
+        // Comparison Elements
+        const comparisonListBody = document.getElementById('comparison-list-body');
+        const searchInput = document.getElementById('search-input');
+        const categoryFilter = document.getElementById('category-filter');
+        const yearFilter = document.getElementById('year-filter');
+        const brandFilter = document.getElementById('brand-filter');
+        const comparisonBar = document.getElementById('comparison-bar');
+        const selectedCarsList = document.getElementById('selected-cars-list');
+        const selectedCount = document.getElementById('selected-count');
+        const compareButton = document.getElementById('compare-button');
+        const comparisonModal = document.getElementById('comparison-modal');
+        const closeComparisonModalButton = document.getElementById('close-comparison-modal-button');
+        const comparisonTableContainer = document.getElementById('comparison-table-container');
+
+        // --- Car Database for Comparison ---
+        const carDatabase = [
+            // Classics
+            { id: 16, name: 'Ford Model T', year: 1908, brand: 'Ford', category: 'Classic', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Ford+Model+T', specs: { horsepower: 20, torque: 113, zeroToHundred: 40, topSpeed: 72, engine: '2.9L I4' } },
+            { id: 17, name: 'Volkswagen Beetle', year: 1938, brand: 'Volkswagen', category: 'Classic', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=VW+Beetle', specs: { horsepower: 25, torque: 70, zeroToHundred: 35, topSpeed: 100, engine: '1.0L Flat-4' } },
+            { id: 32, name: 'Mercedes-Benz 300 SL', year: 1954, brand: 'Mercedes-Benz', category: 'Classic', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Mercedes+300SL', specs: { horsepower: 212, torque: 275, zeroToHundred: 8.8, topSpeed: 263, engine: '3.0L I6' } },
+            { id: 33, name: 'Ford GT40', year: 1964, brand: 'Ford', category: 'Classic', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Ford+GT40', specs: { horsepower: 380, torque: 576, zeroToHundred: 5.3, topSpeed: 322, engine: '4.7L V8' } },
+            { id: 18, name: 'Jaguar E-Type', year: 1961, brand: 'Jaguar', category: 'Classic', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Jaguar+E-Type', specs: { horsepower: 265, torque: 353, zeroToHundred: 7.0, topSpeed: 241, engine: '3.8L I6' } },
+            { id: 34, name: 'Ferrari 250 GTO', year: 1962, brand: 'Ferrari', category: 'Classic', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Ferrari+250+GTO', specs: { horsepower: 300, torque: 294, zeroToHundred: 6.1, topSpeed: 280, engine: '3.0L V12' } },
+            { id: 20, name: 'Lamborghini Miura', year: 1966, brand: 'Lamborghini', category: 'Supercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Lambo+Miura', specs: { horsepower: 350, torque: 367, zeroToHundred: 6.7, topSpeed: 280, engine: '3.9L V12' } },
+            { id: 35, name: 'Lancia Stratos HF', year: 1973, brand: 'Lancia', category: 'Rally', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Lancia+Stratos', specs: { horsepower: 190, torque: 226, zeroToHundred: 6.8, topSpeed: 232, engine: '2.4L V6' } },
+            { id: 22, name: 'Lamborghini Countach', year: 1974, brand: 'Lamborghini', category: 'Supercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Lambo+Countach', specs: { horsepower: 375, torque: 361, zeroToHundred: 5.4, topSpeed: 290, engine: '4.0L V12' } },
+            { id: 36, name: 'DeLorean DMC-12', year: 1981, brand: 'DeLorean', category: 'Classic', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=DeLorean', specs: { horsepower: 130, torque: 207, zeroToHundred: 10.5, topSpeed: 177, engine: '2.85L V6' } },
+            { id: 23, name: 'Ferrari F40', year: 1987, brand: 'Ferrari', category: 'Supercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Ferrari+F40', specs: { horsepower: 471, torque: 577, zeroToHundred: 4.1, topSpeed: 324, engine: '2.9L V8' } },
+            // Muscle Cars
+            { id: 19, name: 'Ford Mustang (Gen 1)', year: 1965, brand: 'Ford', category: 'Muscle', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Mustang+1965', specs: { horsepower: 271, torque: 423, zeroToHundred: 7.5, topSpeed: 209, engine: '4.7L V8' } },
+            { id: 21, name: 'Dodge Charger R/T', year: 1969, brand: 'Dodge', category: 'Muscle', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Dodge+Charger', specs: { horsepower: 375, torque: 651, zeroToHundred: 6.0, topSpeed: 241, engine: '7.2L V8' } },
+            { id: 8, name: 'Ford Mustang Dark Horse', year: 2024, brand: 'Ford', category: 'Muscle', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Mustang+Dark+Horse', specs: { horsepower: 500, torque: 567, zeroToHundred: 4.1, topSpeed: 265, engine: '5.0L V8' } },
+            { id: 14, name: 'Chevrolet Corvette Z06', year: 2023, brand: 'Chevrolet', category: 'Supercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Corvette+Z06', specs: { horsepower: 670, torque: 623, zeroToHundred: 2.6, topSpeed: 300, engine: '5.5L V8' } },
+            // JDM Legends
+            { id: 37, name: 'BMW E30 M3', year: 1986, brand: 'BMW', category: 'JDM', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=BMW+E30+M3', specs: { horsepower: 192, torque: 230, zeroToHundred: 6.7, topSpeed: 235, engine: '2.3L I4' } },
+            { id: 24, name: 'Honda NSX', year: 1990, brand: 'Honda', category: 'JDM', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Honda+NSX', specs: { horsepower: 270, torque: 285, zeroToHundred: 5.9, topSpeed: 270, engine: '3.0L V6' } },
+            { id: 25, name: 'Mazda RX-7 (FD)', year: 1992, brand: 'Mazda', category: 'JDM', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Mazda+RX-7', specs: { horsepower: 252, torque: 294, zeroToHundred: 5.3, topSpeed: 250, engine: '1.3L Rotary' } },
+            { id: 26, name: 'Toyota Supra (A80)', year: 1993, brand: 'Toyota', category: 'JDM', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Supra+A80', specs: { horsepower: 326, torque: 441, zeroToHundred: 4.6, topSpeed: 250, engine: '3.0L I6' } },
+            { id: 38, name: 'Mitsubishi Lancer Evo VI', year: 1999, brand: 'Mitsubishi', category: 'JDM', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Lancer+Evo+VI', specs: { horsepower: 276, torque: 373, zeroToHundred: 4.4, topSpeed: 241, engine: '2.0L I4 Turbo' } },
+            { id: 27, name: 'Nissan Skyline GT-R (R34)', year: 1999, brand: 'Nissan', category: 'JDM', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Skyline+R34', specs: { horsepower: 276, torque: 392, zeroToHundred: 4.9, topSpeed: 250, engine: '2.6L I6' } },
+            { id: 39, name: 'Subaru Impreza WRX STI', year: 2004, brand: 'Subaru', category: 'JDM', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Subaru+WRX+STI', specs: { horsepower: 300, torque: 407, zeroToHundred: 5.2, topSpeed: 255, engine: '2.5L Flat-4' } },
+            // Modern Era
+            { id: 4, name: 'Bugatti Chiron', year: 2021, brand: 'Bugatti', category: 'Hypercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Bugatti+Chiron', specs: { horsepower: 1479, torque: 1600, zeroToHundred: 2.4, topSpeed: 420, engine: '8.0L W16' } },
+            { id: 5, name: 'McLaren 720S', year: 2022, brand: 'McLaren', category: 'Supercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=McLaren+720S', specs: { horsepower: 710, torque: 770, zeroToHundred: 2.9, topSpeed: 341, engine: '4.0L V8' } },
+            { id: 11, name: 'Mercedes-AMG G63', year: 2022, brand: 'Mercedes-Benz', category: 'SUV', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Mercedes+G63', specs: { horsepower: 577, torque: 850, zeroToHundred: 4.5, topSpeed: 220, engine: '4.0L V8' } },
+            { id: 2, name: 'Ferrari SF90 Stradale', year: 2022, brand: 'Ferrari', category: 'Hypercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Ferrari+SF90', specs: { horsepower: 986, torque: 800, zeroToHundred: 2.5, topSpeed: 340, engine: '4.0L V8 Hybrid' } },
+            { id: 1, name: 'Porsche 911 GT3 RS (992)', year: 2023, brand: 'Porsche', category: 'Supercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Porsche+911+GT3RS', specs: { horsepower: 518, torque: 465, zeroToHundred: 3.2, topSpeed: 296, engine: '4.0L Flat-6' } },
+            { id: 3, name: 'Lamborghini Urus', year: 2023, brand: 'Lamborghini', category: 'SUV', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Lambo+Urus', specs: { horsepower: 657, torque: 850, zeroToHundred: 3.3, topSpeed: 305, engine: '4.0L V8' } },
+            { id: 6, name: 'Tesla Model S Plaid', year: 2023, brand: 'Tesla', category: 'Sedan', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Tesla+Model+S+Plaid', specs: { horsepower: 1020, torque: 1420, zeroToHundred: 2.1, topSpeed: 322, engine: 'Electric' } },
+            { id: 7, name: 'Audi RS6 Avant', year: 2023, brand: 'Audi', category: 'Wagon', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Audi+RS6', specs: { horsepower: 621, torque: 850, zeroToHundred: 3.4, topSpeed: 280, engine: '4.0L V8' } },
+            { id: 10, name: 'BMW M3 Competition', year: 2023, brand: 'BMW', category: 'Sedan', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=BMW+M3', specs: { horsepower: 543, torque: 650, zeroToHundred: 3.4, topSpeed: 302, engine: '3.0L I6' } },
+            { id: 12, name: 'Koenigsegg Jesko', year: 2023, brand: 'Koenigsegg', category: 'Hypercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Koenigsegg+Jesko', specs: { horsepower: 1600, torque: 1500, zeroToHundred: 2.5, topSpeed: 480, engine: '5.0L V8' } },
+            { id: 28, name: 'Honda Civic Type R', year: 2023, brand: 'Honda', category: 'Hot Hatch', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Civic+Type+R', specs: { horsepower: 315, torque: 420, zeroToHundred: 5.4, topSpeed: 275, engine: '2.0L I4 Turbo' } },
+            { id: 29, name: 'Porsche Taycan Turbo S', year: 2024, brand: 'Porsche', category: 'Sedan', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Porsche+Taycan', specs: { horsepower: 938, torque: 1110, zeroToHundred: 2.4, topSpeed: 260, engine: 'Electric' } },
+            { id: 30, name: 'Ferrari Purosangue', year: 2024, brand: 'Ferrari', category: 'SUV', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Purosangue', specs: { horsepower: 715, torque: 716, zeroToHundred: 3.3, topSpeed: 310, engine: '6.5L V12' } },
+            { id: 31, name: 'Tesla Cybertruck', year: 2024, brand: 'Tesla', category: 'Truck', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Cybertruck', specs: { horsepower: 845, torque: 1395, zeroToHundred: 2.7, topSpeed: 209, engine: 'Electric' } },
+            { id: 9, name: 'Nissan GT-R Nismo', year: 2024, brand: 'Nissan', category: 'Supercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Nissan+GT-R', specs: { horsepower: 600, torque: 652, zeroToHundred: 2.5, topSpeed: 330, engine: '3.8L V6' } },
+            { id: 13, name: 'Toyota Supra (A90)', year: 2024, brand: 'Toyota', category: 'Sports', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Supra+A90', specs: { horsepower: 382, torque: 500, zeroToHundred: 4.1, topSpeed: 250, engine: '3.0L I6' } },
+            { id: 15, name: 'Rimac Nevera', year: 2024, brand: 'Rimac', category: 'Hypercar', imageUrl: 'https://placehold.co/600x400/FFFFFF/333333?text=Rimac+Nevera', specs: { horsepower: 1914, torque: 2360, zeroToHundred: 1.85, topSpeed: 412, engine: 'Electric' } },
+        ];
+        let selectedForComparison = [];
+
+        // --- Modal Control Functions ---
+        const openAddCarModal = () => {
+            addCarForm.reset();
+            addCarModal.classList.remove('pointer-events-none', 'opacity-0');
+            addCarModal.querySelector('.modal-content').classList.remove('scale-95', 'opacity-0');
+        };
+
+        const closeAddCarModal = () => {
+            addCarModal.classList.add('pointer-events-none', 'opacity-0');
+            addCarModal.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
+        };
+
+        // --- Car Rendering Function ---
+        const renderCars = (cars) => {
+            galleryGrid.innerHTML = '';
+            if (cars.length === 0) {
+                loadingMessage.textContent = 'ยังไม่มีรถในแกลเลอรี ลองเพิ่มเป็นคนแรกสิ!';
+                galleryGrid.appendChild(loadingMessage);
+                return;
+            }
+            cars.forEach(car => {
+                const carCard = document.createElement('div');
+                carCard.className = 'glassmorphism rounded-xl overflow-hidden';
+                const ownerHtml = car.ownerName ? `<p class="text-sm text-slate-400 mt-1">โดย: ${car.ownerName}</p>` : '';
+                carCard.innerHTML = `
+                    <img src="${car.imageUrl}" alt="รถยนต์ ${car.name}" class="w-full h-64 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/94a3b8?text=Image+Not+Found';">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-white">${car.name}</h3>
+                            <span class="bg-blue-500/20 text-blue-300 text-sm font-semibold px-3 py-1 rounded-full flex-shrink-0">${car.year}</span>
+                        </div>
+                        ${ownerHtml}
+                    </div>`;
+                galleryGrid.appendChild(carCard);
+            });
+        };
+
+        // --- AI Image Analysis Function ---
+        const runMainAIAnalysis = async (base64ImageData) => {
+            aiImagePreview.classList.remove('hidden');
+            aiMainLoader.classList.remove('hidden');
+            aiResultContainer.classList.add('hidden');
+
+            const apiKey = ""; // Provided by environment
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{
+                    parts: [
+                        { text: `From the provided image of a car, identify its make, model, and year. Then, provide a detailed and engaging description for each of the following categories in Thai: history, engine_and_performance, and key_features. Each description should be a single string of text. Please respond ONLY with a valid JSON object in the format: {"name": "Make Model", "year": "YYYY", "details": {"history": "...", "engine_and_performance": "...", "key_features": "..."}}. If you cannot identify the car, respond with {"name": "ไม่สามารถระบุได้", "year": "", "details": null}.` },
+                        { inlineData: { mimeType: "image/jpeg", data: base64ImageData } }
+                    ]
+                }],
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+
+                const result = await response.json();
+                const text = result.candidates[0].content.parts[0].text;
+                const jsonString = text.replace(/```json/g, '').replace(/```/g, '').trim();
+                const carInfo = JSON.parse(jsonString);
+
+                if (carInfo.name && carInfo.name !== 'ไม่สามารถระบุได้' && carInfo.details) {
+                    const createDetailSection = (title, iconClass, text) => {
+                        if (!text) return '';
+                        
+                        const points = text.split(/(\n-|\*|\•)/).map(p => p.trim()).filter(p => p && !/^(-|\*|\•)$/.test(p));
+                        
+                        const shortText = points.slice(0, 1).join('\n• ');
+                        const moreText = points.slice(1).join('\n• ');
+
+                        let html = `<div class="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+                                      <h4 class="font-bold text-white text-lg mb-2 flex items-center gap-2"><i class="fa-solid ${iconClass} w-5 text-center text-blue-400"></i> ${title}</h4>
+                                      <div class="text-slate-300 text-left whitespace-pre-line pl-7">
+                                        <p>• ${shortText}</p>
+                                        ${moreText ? `<div class="more-text"> <p>• ${moreText}</p> </div>` : ''}
+                                      </div>
+                                      ${moreText ? `<button class="toggle-details text-blue-400 hover:underline mt-2 ml-7 text-sm">ดูเพิ่มเติม</button>` : ''}
+                                    </div>`;
+                        return html;
+                    };
+
+                    let detailsHtml = createDetailSection('ประวัติ', 'fa-scroll', carInfo.details.history);
+                    detailsHtml += createDetailSection('เครื่องยนต์และสมรรถนะ', 'fa-gauge-high', carInfo.details.engine_and_performance);
+                    detailsHtml += createDetailSection('จุดเด่นที่น่าสนใจ', 'fa-star', carInfo.details.key_features);
+
+                    aiResultBox.innerHTML = `
+                        <div class="text-center bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+                            <p class="text-slate-300">AI คิดว่านี่คือ:</p>
+                            <p class="text-3xl font-bold text-blue-400 mt-1">${carInfo.name}</p>
+                            <p class="text-lg text-slate-400">ปี ${carInfo.year || 'N/A'}</p>
+                        </div>
+                        ${detailsHtml}
+                    `;
+                } else {
+                     aiResultBox.innerHTML = `<p class="text-lg text-amber-400 text-center p-4 bg-amber-900/50 rounded-lg border border-amber-700">ขออภัย, AI ไม่สามารถระบุรุ่นรถจากภาพนี้ได้</p>`;
+                }
+
+            } catch (error) {
+                console.error("AI Analysis failed:", error);
+                aiResultBox.innerHTML = `<p class="text-lg text-red-400 text-center p-4 bg-red-900/50 rounded-lg border border-red-700">เกิดข้อผิดพลาดในการวิเคราะห์รูปภาพ</p>`;
+            } finally {
+                aiMainLoader.classList.add('hidden');
+                aiResultContainer.classList.remove('hidden');
+            }
+        };
+
+        // --- Comparison Tool Functions ---
+        const initComparisonTool = () => {
+            populateFilters();
+            renderComparisonList();
+            searchInput.addEventListener('input', renderComparisonList);
+            categoryFilter.addEventListener('input', renderComparisonList);
+            yearFilter.addEventListener('input', renderComparisonList);
+            brandFilter.addEventListener('input', renderComparisonList);
+        };
+
+        const populateFilters = () => {
+            const brands = [...new Set(carDatabase.map(car => car.brand))].sort();
+            const categories = [...new Set(carDatabase.map(car => car.category))].sort();
+            const years = [...new Set(carDatabase.map(car => car.year))].sort((a, b) => b - a);
+
+            brands.forEach(brand => {
+                const option = document.createElement('option');
+                option.value = brand;
+                option.textContent = brand;
+                brandFilter.appendChild(option);
+            });
+
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categoryFilter.appendChild(option);
+            });
+
+            years.forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearFilter.appendChild(option);
+            });
+        };
+
+        const renderComparisonList = () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedBrand = brandFilter.value;
+            const selectedCategory = categoryFilter.value;
+            const selectedYear = yearFilter.value;
+
+            const filteredCars = carDatabase.filter(car => {
+                const nameMatch = car.name.toLowerCase().includes(searchTerm);
+                const brandMatch = !selectedBrand || car.brand === selectedBrand;
+                const categoryMatch = !selectedCategory || car.category === selectedCategory;
+                const yearMatch = !selectedYear || car.year == selectedYear;
+                return nameMatch && brandMatch && categoryMatch && yearMatch;
+            });
+
+            comparisonListBody.innerHTML = '';
+            filteredCars.forEach((car, index) => {
+                const isSelected = selectedForComparison.includes(car.id);
+                const row = document.createElement('tr');
+                row.className = `border-b border-slate-800 hover:bg-slate-700/50 cursor-pointer transition-colors`;
+                row.innerHTML = `
+                    <td class="p-4 font-semibold text-white">${car.name}</td>
+                    <td class="p-4 text-slate-400 hidden md:table-cell">${car.brand}</td>
+                    <td class="p-4 text-slate-400 hidden md:table-cell">${car.category}</td>
+                    <td class="p-4 text-slate-400 hidden md:table-cell">${car.year}</td>
+                    <td class="p-4 text-center">
+                        <input type="checkbox" ${isSelected ? 'checked' : ''} class="h-5 w-5 rounded bg-slate-700 border-slate-600 text-blue-600 focus:ring-blue-500">
+                    </td>
+                `;
+                row.addEventListener('click', (e) => {
+                    // Make clicking anywhere on the row toggle the checkbox
+                    if (e.target.tagName !== 'INPUT') {
+                        const checkbox = row.querySelector('input[type="checkbox"]');
+                        checkbox.checked = !checkbox.checked;
+                    }
+                    handleCarSelection(car.id);
+                });
+                comparisonListBody.appendChild(row);
+            });
+        };
+
+        const handleCarSelection = (carId) => {
+            const index = selectedForComparison.indexOf(carId);
+            if (index > -1) {
+                selectedForComparison.splice(index, 1);
+            } else {
+                if (selectedForComparison.length < 4) {
+                    selectedForComparison.push(carId);
+                } else {
+                    alert('คุณสามารถเปรียบเทียบได้สูงสุด 4 คัน');
+                    // Re-render to uncheck the last attempt
+                    renderComparisonList();
+                    return;
+                }
+            }
+            renderComparisonList();
+            updateComparisonBar();
+        };
+
+        const updateComparisonBar = () => {
+            const count = selectedForComparison.length;
+            if (count > 0) {
+                comparisonBar.classList.remove('translate-y-full');
+            } else {
+                comparisonBar.classList.add('translate-y-full');
+            }
+            
+            selectedCount.textContent = count;
+            compareButton.disabled = count < 2;
+
+            selectedCarsList.innerHTML = '';
+            selectedForComparison.forEach(id => {
+                const car = carDatabase.find(c => c.id === id);
+                const img = document.createElement('img');
+                img.src = car.imageUrl;
+                img.title = car.name;
+                img.className = 'w-10 h-10 rounded-full object-cover ring-2 ring-white';
+                selectedCarsList.appendChild(img);
+            });
+        };
+
+        const openComparisonModal = () => {
+            const carsToCompare = carDatabase.filter(car => selectedForComparison.includes(car.id));
+            const specs = [
+                { key: 'horsepower', label: 'แรงม้า (HP)' },
+                { key: 'torque', label: 'แรงบิด (Nm)' },
+                { key: 'zeroToHundred', label: '0-100 กม./ชม. (วินาที)' },
+                { key: 'topSpeed', label: 'ความเร็วสูงสุด (กม./ชม.)' },
+                { key: 'engine', label: 'เครื่องยนต์' }
+            ];
+
+            let tableHTML = `<table class="w-full text-left border-collapse">`;
+            // Header Row
+            tableHTML += `<thead><tr class="bg-slate-800/50">`;
+            tableHTML += `<th class="p-4 border-b border-slate-700 font-bold text-white">คุณสมบัติ</th>`;
+            carsToCompare.forEach(car => {
+                tableHTML += `<th class="p-4 border-b border-slate-700 font-bold text-white text-center">${car.name} (${car.year})</th>`;
+            });
+            tableHTML += `</tr></thead>`;
+            
+            // Body Rows
+            tableHTML += `<tbody>`;
+            // Image Row
+            tableHTML += `<tr class="border-b border-slate-700">`;
+            tableHTML += `<td class="p-4 font-semibold">รูปภาพ</td>`;
+            carsToCompare.forEach(car => {
+                tableHTML += `<td class="p-2 text-center">
+                                <img src="${car.imageUrl}" alt="${car.name}" class="w-full h-32 object-contain rounded-lg mx-auto" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2e8f0/475569?text=No+Image';">
+                              </td>`;
+            });
+            tableHTML += `</tr>`;
+
+            specs.forEach(spec => {
+                tableHTML += `<tr class="border-b border-slate-700">`;
+                tableHTML += `<td class="p-4 font-semibold">${spec.label}</td>`;
+                carsToCompare.forEach(car => {
+                    tableHTML += `<td class="p-4 text-center">${car.specs[spec.key] || '-'}</td>`;
+                });
+                tableHTML += `</tr>`;
+            });
+            tableHTML += `</tbody></table>`;
+
+            comparisonTableContainer.innerHTML = tableHTML;
+            comparisonModal.classList.remove('pointer-events-none', 'opacity-0');
+            comparisonModal.querySelector('.modal-content').classList.remove('scale-95', 'opacity-0');
+        };
+
+        const closeComparisonModal = () => {
+            comparisonModal.classList.add('pointer-events-none', 'opacity-0');
+            comparisonModal.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
+        };
+
+        // --- Auth State Change Handler ---
+        const handleAuthStateChange = (user) => {
+            currentUser = user;
+            
+            if (carsUnsubscribe) {
+                carsUnsubscribe();
+                carsUnsubscribe = null;
+            }
+
+            if (user) {
+                // User is signed in.
+                openAddCarModalButton.classList.remove('hidden');
+                
+                loadingMessage.textContent = 'กำลังโหลดรถยนต์...';
+                const carsCollection = collection(db, `/artifacts/${appId}/public/data/cars`);
+                const q = query(carsCollection);
+                carsUnsubscribe = onSnapshot(q, (querySnapshot) => {
+                    const cars = [];
+                    querySnapshot.forEach((doc) => cars.push({ id: doc.id, ...doc.data() }));
+                    renderCars(cars);
+                });
+
+            } else {
+                // User is signed out.
+                openAddCarModalButton.classList.add('hidden');
+                galleryGrid.innerHTML = '';
+                loadingMessage.textContent = 'กำลังยืนยันตัวตน...';
+                galleryGrid.appendChild(loadingMessage);
+            }
+        };
+
+        // --- Main Application Logic ---
+        async function main() {
+            if (Object.keys(firebaseConfig).length === 0) {
+                galleryGrid.innerHTML = '<p class="col-span-full text-center text-xl text-red-500">ไม่สามารถเชื่อมต่อฐานข้อมูลได้</p>';
+                return;
+            }
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+
+            onAuthStateChanged(auth, handleAuthStateChange);
+
+            // Attempt to sign in automatically
+            try {
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("Automatic sign-in failed:", error);
+                loadingMessage.textContent = 'การยืนยันตัวตนล้มเหลว';
+            }
+
+            addCarForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser) {
+                    alert('กรุณารอสักครู่ ระบบกำลังเชื่อมต่อ');
+                    return;
+                }
+                const originalButtonContent = submitCarButton.innerHTML;
+                submitCarButton.disabled = true;
+                submitCarButton.innerHTML = '<div class="w-5 h-5 border-2 border-t-transparent border-white rounded-full animate-spin"></div><span>กำลังเพิ่ม...</span>';
+
+                const carData = {
+                    name: addCarForm['car-name'].value,
+                    year: Number(addCarForm['car-year'].value),
+                    imageUrl: addCarForm['car-image-url'].value,
+                    createdAt: serverTimestamp(),
+                    ownerId: currentUser.uid,
+                    ownerName: addCarForm['car-owner-name'].value || `User (${currentUser.uid.substring(0, 6)})`
+                };
+                
+                const carsCollection = collection(db, `/artifacts/${appId}/public/data/cars`);
+                try {
+                    await addDoc(carsCollection, carData);
+                    closeAddCarModal();
+                } catch (error) {
+                    console.error("Error adding document: ", error);
+                    alert("เกิดข้อผิดพลาด: ไม่สามารถเพิ่มรถได้");
+                } finally {
+                    submitCarButton.disabled = false;
+                    submitCarButton.innerHTML = originalButtonContent;
+                }
+            });
+
+            // Initialize the new comparison tool
+            initComparisonTool();
+        }
+
+        // --- Event Listeners ---
+        openAddCarModalButton.addEventListener('click', openAddCarModal);
+        openAddCarModalButtonMobile.addEventListener('click', openAddCarModal);
+        closeAddCarModalButton.addEventListener('click', closeAddCarModal);
+        addCarModal.addEventListener('click', (e) => { if (e.target === addCarModal) closeAddCarModal(); });
+        
+        aiImageUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                aiImagePreview.src = URL.createObjectURL(file);
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const base64String = reader.result.replace('data:', '').replace(/^.+,/, '');
+                    runMainAIAnalysis(base64String);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Event delegation for "Read More" buttons
+        aiResultBox.addEventListener('click', (e) => {
+            if (e.target.classList.contains('toggle-details')) {
+                const button = e.target;
+                const moreTextDiv = button.previousElementSibling.querySelector('.more-text');
+                if (moreTextDiv) {
+                    moreTextDiv.classList.toggle('expanded');
+                    if (moreTextDiv.classList.contains('expanded')) {
+                        button.textContent = 'ซ่อนรายละเอียด';
+                    } else {
+                        button.textContent = 'ดูเพิ่มเติม';
+                    }
+                }
+            }
+        });
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Comparison event listeners
+        compareButton.addEventListener('click', openComparisonModal);
+        closeComparisonModalButton.addEventListener('click', closeComparisonModal);
+        comparisonModal.addEventListener('click', (e) => { if(e.target === comparisonModal) closeComparisonModal(); });
+
+        // Run the app
+        main();
+    </script>
+</body>
+</html>
